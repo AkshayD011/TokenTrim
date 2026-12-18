@@ -1,13 +1,14 @@
 import React,{useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {models,providers,modelById,tasks,qualities,tierLabel,CHECKED} from './catalog';
-import {defaultLine,exampleLines,workloadSchema, type Line} from './schema';
-import {analyze,money,LEVERS,type Report} from './engine';
+import {defaultLine,exampleLines,isDraft} from './workloads';
+import type {Line} from './schema';
+import {baseCost,money,LEVERS,type Report} from './engine';
 import './style.css';
 
 type Saved={id:string;report:Report};
 const clone=(xs:Line[])=>xs.map(x=>({...x,inferred:[...x.inferred]}));
-function initial(){try{const s=workloadSchema.safeParse(JSON.parse(localStorage.getItem('tokentrim-workloads')??'null'));if(s.success)return s.data;}catch{/* local storage disabled */}return clone([defaultLine]);}
+function initial(){try{const s:unknown=JSON.parse(localStorage.getItem('tokentrim-workloads')??'null');if(isDraft(s))return s;}catch{/* local storage disabled */}return clone([defaultLine]);}
 async function api<T>(path:string,body?:unknown):Promise<T>{const res=await fetch(path,body===undefined?undefined:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await res.json();if(!res.ok)throw new Error(data.error??'Request failed.');return data;}
 const fmt=(n:number)=>n.toLocaleString('en-US');
 const colors=['#2b806b','#d29e3d','#79b7a5','#6385ba'];
@@ -27,12 +28,11 @@ function App(){
  useEffect(()=>{if(!showMethod&&!showPrices)return;const prev=document.activeElement as HTMLElement;const dialog=document.querySelector<HTMLElement>('.modal');const focusables=()=>Array.from(dialog?.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input,select,textarea,[tabindex="0"]')??[]);focusables()[0]?.focus();const handler=(e:KeyboardEvent)=>{if(e.key==='Escape'){setShowMethod(false);setShowPrices(false);}if(e.key==='Tab'){const f=focusables();if(!f.length)return;if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1)?.focus();}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus();}}};document.addEventListener('keydown',handler);return()=>{document.removeEventListener('keydown',handler);prev?.focus();};},[showMethod,showPrices]);
  useEffect(()=>{try{localStorage.setItem('tokentrim-workloads',JSON.stringify(lines));}catch{/* local storage disabled */}},[lines]);
  useEffect(()=>{const load=()=>{const match=location.pathname.match(/^\/report\/([^/]+)$/);if(match){setLoading(true);setError('');api<Saved>('/api/reports/'+encodeURIComponent(match[1])).then(setReport).catch(e=>{setReport(null);setError(e.message);}).finally(()=>setLoading(false));}else{setReport(null);setLoading(false);}};load();window.addEventListener('popstate',load);return()=>window.removeEventListener('popstate',load);},[]);
- const live=workloadSchema.safeParse(lines);
- const estimated=live.success&&mode==='manual'&&!lines.some(l=>l.inferred.length)?analyze(live.data).current:0;
+ const estimated=isDraft(lines)&&mode==='manual'&&!lines.some(l=>l.inferred.length)?lines.reduce((sum,l)=>sum+baseCost(l,modelById(l.model)!),0):0;
  const update=(index:number,key:keyof Line,value:Line[keyof Line])=>setLines(old=>old.map((l,i)=>i===index?{...l,[key]:value,inferred:l.inferred.filter(k=>k!==key)}:l));
  const sample=()=>{setLines(clone(exampleLines));setMode('manual');setNotice('Example loaded. Review the workload and run your report.');setError('');};
- const submit=async(e:React.FormEvent)=>{e.preventDefault();setError('');if(!live.success){setError(live.error.issues[0].message);return;}setBusy(true);try{const saved=await api<Saved>('/api/reports',{lines:live.data});setReport(saved);history.pushState({},'', '/report/'+saved.id);window.scrollTo({top:0,behavior:'instant'});}catch(e){setError((e as Error).message);}finally{setBusy(false);}};
- const intake=async()=>{setBusy(true);setError('');try{const data=await api<{lines:Line[]}>('/api/intake',{description});const validated=workloadSchema.parse(data.lines);setLines(validated);setMode('manual');setNotice('Review the extracted fields. Inferred values are marked and editable; no costs have been calculated yet.');}catch(e){setError((e as Error).message);setMode('manual');}finally{setBusy(false);}};
+ const submit=async(e:React.FormEvent)=>{e.preventDefault();setError('');setBusy(true);try{const {workloadSchema}=await import('./schema');const live=workloadSchema.safeParse(lines);if(!live.success){setError(live.error.issues[0].message);return;}const saved=await api<Saved>('/api/reports',{lines:live.data});setReport(saved);history.pushState({},'', '/report/'+saved.id);window.scrollTo({top:0,behavior:'instant'});}catch(e){setError((e as Error).message);}finally{setBusy(false);}};
+ const intake=async()=>{setBusy(true);setError('');try{const data=await api<{lines:Line[]}>('/api/intake',{description});const {workloadSchema}=await import('./schema');const validated=workloadSchema.parse(data.lines);setLines(validated);setMode('manual');setNotice('Review the extracted fields. Inferred values are marked and editable; no costs have been calculated yet.');}catch(e){setError((e as Error).message);setMode('manual');}finally{setBusy(false);}};
  const edit=()=>{if(report)setLines(clone(report.report.rows.map(r=>r.line)));setReport(null);history.pushState({},'','/');setNotice('');setError('');window.scrollTo({top:0,behavior:'instant'});};
  const share=async()=>{try{await navigator.clipboard.writeText(location.href);setCopied(true);setTimeout(()=>setCopied(false),2500);}catch{setNotice('Copy the report URL directly from your address bar.');}};
  return <><header><div className="nav"><Logo/><nav aria-label="Main navigation"><button className="text-button" onClick={()=>setShowMethod(true)}>How it works</button><button className="text-button" onClick={()=>setShowPrices(true)}>Pricing data</button></nav><span className="nav-free"><span className="status-dot"/> Free cost optimizer</span></div></header>

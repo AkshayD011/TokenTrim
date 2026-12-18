@@ -14,5 +14,4 @@ export const workloadSchema=z.array(lineSchema).min(1).max(8);
 export const intakeSchema=z.object({lines:workloadSchema}).strict();
 export type Line=z.infer<typeof lineSchema>;
 export const leadSchema=z.object({reportId:z.string().uuid(),email:z.email().max(254),company:z.string().trim().max(100).optional(),role:z.string().trim().max(80).optional(),spend:z.enum(['','Under $500','$500–$2,000','$2,000–$10,000','$10,000+']).optional(),purpose:z.enum(['report','alerts','call']),website:z.string().max(0).optional()}).strict();
-export const defaultLine:Line={model:'gpt-6.3-astra',requests:40000,input:2000,output:300,task:'Chat',quality:'Good enough is fine',prefix:40,batch:10,inferred:[]};
-export const exampleLines:Line[]=[{...defaultLine,requests:150000,input:3800,output:450,prefix:50,batch:10},{...defaultLine,model:'claude-opus-5.5',requests:220000,input:900,output:100,task:'Classification / extraction',quality:'Cheapest that works',prefix:25,batch:100}];
+export {defaultLine,exampleLines} from './workloads';

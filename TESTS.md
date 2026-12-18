@@ -1,6 +1,6 @@
 # Tests
 
-Run `npm test` for the 16 automated Node tests. `npm run check` also runs ESLint, TypeScript and the production build. CI runs those checks on main pushes and pull requests.
+Run `npm test` for the 17 automated Node tests. `npm run check` also runs ESLint, TypeScript and the production build. CI runs those checks on main pushes and pull requests.
 
 | File | Test |
 |---|---|
@@ -19,6 +19,7 @@ Run `npm test` for the 16 automated Node tests. `npm run check` also runs ESLint
 | tests/schema.test.ts | Invalid email and bot honeypot rejected. |
 | tests/engine.test.ts | Routing beats replacement in an eligible mixed-complexity scenario. |
 | tests/engine.test.ts | Cache and batch do not stack on the same traffic. |
+| tests/schema.test.ts | Lightweight draft validator agrees with full schema on representative persisted drafts. |
 | tests/quota.test.ts | Atomic daily cap rejects attempt 34 and all later attempts. |
 
 ## Browser smoke
@@ -35,4 +36,12 @@ Set environment secrets in the hosting UI, test a real intake with an inferred f
 - Node automated suite: 16 passed, 0 failed.
 - Vite production build: passed.
 - Browser smoke with Chromium: passed, including 390px mobile viewport and no reported JS errors.
-- No production keys or deployed URL available; real third-party integrations and remote Lighthouse/CI are not verified.
+- At original local verification, no production keys or deployed URL were available.
+
+## Live verification (2026-12-18)
+- [Production URL](https://tokentrim-o6it.onrender.com); health endpoint returned HTTP 200 with AI/email disabled.
+- Free Render PostgreSQL: synthetic report inserted, fetched again, and public OG metadata plus 1200 × 630 PNG verified. Empty workload HTTP 400; unconfigured AI HTTP 503 with fallback message.
+- [GitHub CI](https://github.com/AkshayD011/TokenTrim/actions/runs/50286359119) passed for deployment.
+- [First real Lighthouse mobile audit](https://github.com/AkshayD011/TokenTrim/actions/runs/50330879404): performance 83, accessibility 96, best practices 100, SEO 100. Performance fell short of target 85; the JSON artifact is attached to that run.
+- Performance improvements: deferred Zod to form submission/AI response, baseline-only preview, immutable cache for versioned assets, higher footer text contrast. Initial browser JS fell from ~342 KB to ~255 KB (uncompressed); local typecheck, 17 tests, production build and browser regression passed. Re-audit after redeployment pending.
+- OpenAI and Resend real calls remain unverified until legitimate credentials are configured.

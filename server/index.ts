@@ -62,7 +62,10 @@ app.get('/og/:id.png',async(req,res)=>{
  res.set({'Content-Type':'image/png','Cache-Control':'public, max-age=86400'}).send(new Resvg(svg).render().asPng());
 });
 const vite=dev?await (await import('vite')).createServer({server:{middlewareMode:true},appType:'custom'}):undefined;
-if(vite)app.use(vite.middlewares);else app.use(express.static(resolve('dist'),{index:false,maxAge:'1h'}));
+if(vite)app.use(vite.middlewares);else{
+ app.use('/assets',express.static(resolve('dist/assets'),{immutable:true,maxAge:'1y',index:false}));
+ app.use(express.static(resolve('dist'),{index:false,maxAge:'1h'}));
+}
 app.get(['/', '/report/:id'],async(req,res)=>{
  let html=await readFile(dev?'index.html':'dist/index.html','utf8');
  if(req.params.id){

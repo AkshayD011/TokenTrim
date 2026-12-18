@@ -14,7 +14,8 @@ Local demonstration (synthetic workload, not customer data):
 
 **Live deployed URL:** [https://tokentrim-o6it.onrender.com](https://tokentrim-o6it.onrender.com) · [Health check](https://tokentrim-o6it.onrender.com/api/health)  
 **Local demo video:** [local-walkthrough.mp4](demo/local-walkthrough.mp4) (silent local walkthrough, AI fallback shown).
-**Public demo video (local walkthrough):** [Download MP4 from GitHub](https://github.com/AkshayD011/TokenTrim/blob/main/demo/local-walkthrough.mp4). A live deployment demo is still to be recorded.  
+**Public demo video (local walkthrough):** [Download MP4 from GitHub](https://github.com/AkshayD011/TokenTrim/blob/main/demo/local-walkthrough.mp4).   
+**Live demo video:** [Watch/download live-walkthrough.mp4](https://github.com/AkshayD011/TokenTrim/blob/main/demo/live-walkthrough.mp4) (silent walkthrough of the deployed site with synthetic workload and AI fallback).  
 **GitHub repository:** [AkshayD011/TokenTrim](https://github.com/AkshayD011/TokenTrim).
 
 ## Quick start
@@ -65,4 +66,4 @@ npm start
 
 ## What's still needed before submission
 
-The code is an AI-assisted starting implementation. GitHub CI, Render deployment, production PostgreSQL report persistence, public report metadata and PNG generation have been verified on 2026-12-18. OpenAI intake and Resend delivery are not configured; live Lighthouse results are tracked in TESTS.md. The free database is scheduled to expire January 17, 2027; this is a demonstration deployment, not long-term hosting. Complete three genuine customer conversations, six honest daily logs, and five separate calendar days of meaningful commits. Do not invent dates, interviews, or a video URL. See the remaining root documents for research, limitations, and the launch plan.
+The code is an AI-assisted starting implementation. GitHub CI, Render deployment, production PostgreSQL report persistence, public report metadata and PNG generation have been verified on 2026-12-18. OpenAI intake and Resend delivery are not configured; live Lighthouse results and the audit workflow are tracked in [TESTS.md](TESTS.md). The free database is scheduled to expire January 17, 2027; this is a demonstration deployment, not long-term hosting. Complete three genuine customer conversations, six honest daily logs, and five separate calendar days of meaningful commits. Do not invent dates, interviews, or a video URL. See the remaining root documents for research, limitations, and the launch plan.
