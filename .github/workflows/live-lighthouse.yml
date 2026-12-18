@@ -9,6 +9,10 @@ permissions:
   contents: read
 jobs:
   audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: [1, 2, 3]
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
@@ -32,6 +36,7 @@ jobs:
             if(typeof c.score!=='number') throw new Error('Missing score: '+id);
             lines.push(id+': '+Math.round(c.score*100)+'/100');
           }
+          lines.push('Runner benchmark index: '+r.environment.benchmarkIndex);
           lines.push('Total blocking time: '+r.audits['total-blocking-time'].displayValue);
           const targets={performance:85,accessibility:90,'best-practices':90};
           for(const [id,target] of Object.entries(targets)){
@@ -43,6 +48,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: live-lighthouse-mobile
+          name: live-lighthouse-mobile-${{ matrix.sample }}
           path: lighthouse-mobile.json
           if-no-files-found: warn
