@@ -4,10 +4,10 @@ This is an AI-assisted starter built on 2026-12-18, not six days of candidate wo
 
 ## Day 1 — 2026-12-18 (first recorded project work)
 **Hours worked:** TODO (actual)
-**Shipped today:** ChatGPT generated the starter, ran 16 passing automated tests, built the production bundle, verified local browser flows, and produced screenshots and a local walkthrough. I created the public TokenTrim GitHub repository and connected GitHub for source upload.
+**Shipped today:** ChatGPT generated the starter, ran 16 passing automated tests, built the production bundle, verified local browser flows, and produced screenshots and a local walkthrough. I created the public TokenTrim GitHub repository and connected GitHub and Render. ChatGPT uploaded the source, made deployment configuration changes, confirmed passing GitHub CI, and prepared the free-tier Blueprint. The deployed public URL passed its health check, and synthetic report persistence and share-preview metadata/PNG were verified.
 **Learned:** TODO (record your actual understanding after reviewing the code).
-**Stuck on:** Production hosting and external API/email configuration are not yet verified.
-**Tomorrow:** Planned: inspect the code, verify pricing sources, and connect deployment services.
+**Stuck on:** OpenAI and Resend credentials and real provider calls remain pending; the manual calculation and report flow are live.
+**Tomorrow:** Planned: inspect the code, verify pricing sources, conduct a genuine customer interview, and configure integrations when legitimate credentials are available.
 
 ## Day 2 — YYYY-MM-DD
 **Hours worked:** TODO
