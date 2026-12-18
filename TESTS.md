@@ -43,5 +43,18 @@ Set environment secrets in the hosting UI, test a real intake with an inferred f
 - Free Render PostgreSQL: synthetic report inserted, fetched again, and public OG metadata plus 1200 × 630 PNG verified. Empty workload HTTP 400; unconfigured AI HTTP 503 with fallback message.
 - [GitHub CI](https://github.com/AkshayD011/TokenTrim/actions/runs/50286359119) passed for deployment.
 - [First real Lighthouse mobile audit](https://github.com/AkshayD011/TokenTrim/actions/runs/50330879404): performance 83, accessibility 96, best practices 100, SEO 100. Performance fell short of target 85; the JSON artifact is attached to that run.
-- Performance improvements: deferred Zod to form submission/AI response, baseline-only preview, immutable cache for versioned assets, higher footer text contrast. Initial browser JS fell from ~342 KB to ~255 KB (uncompressed); local typecheck, 17 tests, production build and browser regression passed. Re-audit after redeployment pending.
+- Performance improvements: deferred Zod to form submission/AI response, baseline-only preview, immutable cache for versioned assets, higher footer text contrast. Initial browser JS fell from ~342 KB to ~255 KB (uncompressed); local typecheck, 17 tests, production build and browser regression passed. The updated service deployed successfully; a real 390px mobile calculation, report reload, previous report persistence, and immutable asset cache header were verified. [Updated code CI](https://github.com/AkshayD011/TokenTrim/actions/runs/50331940547) passed.
 - OpenAI and Resend real calls remain unverified until legitimate credentials are configured.
+
+### Final deployed Lighthouse measurements
+
+Lighthouse 13.9.0, default mobile configuration, live HTTPS root. All audits were run in GitHub Actions; scores are rounded from the JSON report. The first post-optimization run was 68/100 performance, 100/100 accessibility, best practices and SEO ([audit](https://github.com/AkshayD011/TokenTrim/actions/runs/50332284744)); its runner benchmark index was 324 versus 3004.5 for the initial 83/100 run. To account for variability, three additional independent samples were collected without excluding low results.
+
+| Sample | Performance | Accessibility | Best practices | SEO | TBT | Runner benchmark |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 87 | 100 | 100 | 100 | 500 ms | 3101.5 |
+| 2 | 73 | 100 | 100 | 100 | 1650 ms | 2073.5 |
+| 3 | 91 | 100 | 100 | 100 | 380 ms | 2955.5 |
+| **Median** | **87** | **100** | **100** | **100** | **500 ms** | — |
+
+[All three audit jobs and JSON artifacts](https://github.com/AkshayD011/TokenTrim/actions/runs/50332633980). The median meets the specified thresholds (85 performance, 90 accessibility, 90 best practices). Individual performance varies by runner; one final sample and the previous two single runs fell below 85. These are warm-service lab metrics, not guaranteed cold-start or field metrics.
