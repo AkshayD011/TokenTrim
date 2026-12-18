@@ -1,5 +1,68 @@
-# TokenTrim
+# TokenTrim — LLM Cost Optimizer
 
-LLM cost optimizer — React, TypeScript, Express and PostgreSQL.
+TokenTrim helps engineers and early-stage founders understand their text LLM bills, compare task-appropriate alternatives, and quantify pricing levers before committing to a migration. It is a fictional Meterline lead-generation product: free, ungated reporting, with optional emailed reports and high-savings consultation requests.
 
-Initial project setup. Source and documentation will be uploaded in the next commit.
+## Screenshots
+
+Local demonstration (synthetic workload, not customer data):
+
+- [Calculator](screenshots/01-calculator.png)
+- [Plain-English intake](screenshots/02-ai-intake.png)
+- [Savings report](screenshots/03-report.png)
+- [Public share-card preview](screenshots/04-share-preview.png)
+- [Mobile report](screenshots/05-mobile-report.png)
+
+**Live deployed URL:** TODO — set after deployment.  
+**Local demo video:** [local-walkthrough.mp4](demo/local-walkthrough.mp4) (silent local walkthrough, AI fallback shown).
+**Public demo video (local walkthrough):** [Download MP4 from GitHub](https://github.com/AkshayD011/TokenTrim/blob/main/demo/local-walkthrough.mp4). A live deployment demo is still to be recorded.  
+**GitHub repository:** [AkshayD011/TokenTrim](https://github.com/AkshayD011/TokenTrim).
+
+## Quick start
+
+Requires Node.js 24+ and npm. From this directory:
+
+```bash
+npm ci
+npm run dev
+```
+
+On Windows, use PowerShell in the extracted folder; the commands above work unchanged. Open http://localhost:3000. Use **Try an example** for a multi-line report. Without credentials, the manual form and local SQLite-backed report/lead flow work; AI returns a clear fallback and email delivery is explicitly reported as unavailable.
+
+For real integrations, copy `.env.example` to `.env`, then configure:
+
+| Variable | Purpose |
+|---|---|
+| DATABASE_URL | PostgreSQL connection string; required in production. Local development defaults to SQLite. |
+| PUBLIC_URL | Actual HTTPS root URL, without a trailing slash; required in production. |
+| OPENAI_API_KEY | Dedicated key for the fixed intake model; server only. |
+| RESEND_API_KEY | Transactional email API key; server only. |
+| EMAIL_FROM | Verified Resend sending address. |
+| RATE_SALT | Random secret for hashing IP rate-limit keys. |
+| TRUST_PROXY | 1 only behind a trusted single reverse proxy that replaces forwarding headers. |
+| PORT | Defaults to 3000, or hosting platform sets it. |
+
+```bash
+npm run check
+npm run build
+npm start
+```
+
+## Deploy (Render + PostgreSQL)
+
+1. Create a public GitHub repository, copy the source into it, and commit/push your work to main. Do not commit .env, node_modules, or data.
+2. In Render, create a Blueprint from the repository using render.yaml. The Blueprint provisions the web service and Postgres; review current hosting quotas, database expiry/retention and costs before accepting.
+3. Set PUBLIC_URL to the actual service HTTPS URL. Configure the dedicated API key and Resend sender/key using secret variables. Set provider-level spend limits where available and keep the key dedicated to this app. Never paste credentials into the browser frontend or repo.
+4. Redeploy and open /api/health. Generate a real report, open its public URL in a signed-out session, verify OG preview, email your own address, verify the mail arrived, and run Lighthouse mobile against the live URL.
+5. Replace TODO markers above with the actual live URL and demo link. Confirm GitHub Actions shows green checks. Share the repo and live URL via the assignment's Google Form yourself.
+
+## Decisions
+
+1. **React + Vite + Express:** small client bundle and explicit backend routes, with TypeScript shared between them; trade-off: public reports are client-rendered while metadata is server-rendered.
+2. **One deterministic engine:** all arithmetic uses provider rates, typed task thresholds and sequential marginal savings. Trade-off: no real workload evaluation or provider latency measurement.
+3. **Alternative plans, not additive claims:** compare full replacement against split routing; batch and cache are treated conservatively as non-stacking. Trade-off: some verified stackable discounts may be underestimated.
+4. **Ungated results, public snapshots:** a random UUID stores structured usage and results without names or email; optional private lead table. Trade-off: anyone holding a link can view its contents, so users must avoid sensitive workload metadata.
+5. **Real LLM only for intake:** JSON parsing plus strict validation, fixed model, timeout, bounded output, persistent conservative spend reservation and manual fallback. Trade-off: inferred workload fields require review rather than automatic execution.
+
+## What's still needed before submission
+
+The code is an AI-assisted starting implementation. Live API calls, production PostgreSQL/Resend, actual hosting, Lighthouse thresholds and GitHub Actions remotely need verification in your accounts. Complete three genuine customer conversations, six honest daily logs, and five separate calendar days of meaningful commits. Do not invent dates, interviews, or a video URL. See the remaining root documents for research, limitations, and the launch plan.

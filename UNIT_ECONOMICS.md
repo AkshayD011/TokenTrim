@@ -1,0 +1,15 @@
+# Unit economics — planning assumptions, not actual company data
+
+Assume Meterline sells committed capacity to a qualified customer at a $2,500/month contract, a minimum 12-month term, and a 20% gross margin after purchased compute capacity. Annual recurring revenue per contract is $30,000; annual gross profit is $6,000. Assume $250 onboarding support, $100 per month of customer success, and 15% annual churn for directional planning. Contribution in year one before acquisition is $6,000 − $250 − $1,200 = $4,550. These are hypothetical numbers for a fictional company; do not interpret as a real offer, guaranteed margin or forecast.
+
+## Channel acquisition costs
+
+Time is a real cost, even with no paid acquisition. At an assumed $30/hour, ten hours of interview/research outreach costs $300 for 10 reports, or $30/report. Ten hours of the worked-example post and community response costs $300 for 25 reports, or $12/report. Ten hours of discussion and newsletter outreach costs $300 for 30 reports, or $10/report. Eight hours for Product Hunt preparation and launch costs $240 for 35 reports, or $6.86/report. Aggregate 38 hours × $30 = $1,140 for 100 reports. Add $30 of hosting and service overhead over the period: blended $11.70/report. Existing gateway customers would incur incremental engineering and support cost; assume 20 hours ($600) for 100 incremental reports, or $6/report before shared hosting.
+
+## Funnel and profitability
+
+Assume 10% of completed reports are qualified and book a call, and 25% of those booked calls convert. Then 100 reports × 10% × 25% = 2.5 expected customers. Expected acquisition cost is $1,170 / 2.5 = $468 per customer, excluding sales labor. Assume $100 in sales labor per call; 10 calls cost $1,000, giving full CAC ($1,170 + $1,000) / 2.5 = $868. First-year contribution after CAC is $4,550 − $868 = $3,682. The expected blended acquisition cost per report plus sales labor is $21.70. To break even at year-one contribution, report-to-customer conversion must exceed $21.70 / $4,550 = 0.477% if per-report sales effort stays constant. At 10% report-to-call, call-to-customer must be above 4.77%. Worst-case low-intent traffic or underestimated support costs can break this model; measure by channel.
+
+## Path to $1M ARR in 18 months
+
+At $30,000 ARR per retained customer, crossing $1M requires at least 34 active contracts (34 × $30,000 = $1.02M). Allow roughly 15% churn in a conservative buffer: acquire ~40 customers. At 2.5% report-to-customer conversion, this calls for 1,600 completed reports over 18 months, about 89 per month. At 25% visitor-to-report conversion, about 6,400 relevant visitors are needed. 40 contracts at $868 CAC cost $34,720, while the remaining 34 represent annual gross profit of $204,000 before support and overhead. That is plausible only if capacity can be reliably sourced at the assumed gross margin, customers have durable demand, qualification holds, report traffic compounds through sharing, and sales capacity is sufficient. Validate each assumption before spending.

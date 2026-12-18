@@ -1,0 +1,28 @@
+# Model tiers
+
+Task-specific heuristics, not certified equivalence. 3 = frontier; 2 = balanced; 1 = economy. Evidence links point to model documentation, capabilities and intended use; tier mapping is a conservative product judgment, not a benchmark score. Cross-provider tokenization differences, output quality, reasoning length, tool support and deployment constraints must be evaluated before migration.
+
+| Model | Chat | Classification / extraction | Summarisation | Code generation | RAG / Q&A | Agentic / multi-step | Source and rationale |
+|---|---|---|---|---|---|---|---|
+| GPT-6.3 Astra | Frontier | Frontier | Frontier | Frontier | Frontier | Frontier | [Provider evidence](https://developers.openai.com/api/docs/models/gpt-6.3-astra) — Flagship reasoning; higher cost and latency. |
+| GPT-6.2 Sol | Balanced | Frontier | Frontier | Balanced | Balanced | Balanced | [Provider evidence](https://developers.openai.com/api/docs/models/gpt-6.2-sol) — General-purpose workhorse; test difficult coding and agent loops. |
+| GPT-6 Luna | Economy | Balanced | Economy | Economy | Economy | Economy | [Provider evidence](https://developers.openai.com/api/docs/models/gpt-6-luna) — Economical for narrow tasks; validate ambiguous inputs. |
+| GPT-5.2 | Frontier | Frontier | Frontier | Frontier | Frontier | Frontier | [Provider evidence](https://developers.openai.com/api/docs/models/gpt-5.2) — Earlier flagship; reasoning tokens can increase cost. |
+| Claude Fable 5.2 | Frontier | Frontier | Frontier | Frontier | Frontier | Frontier | [Provider evidence](https://platform.claude.com/docs/en/models/overview) — Long-horizon reasoning; premium. |
+| Claude Opus 5.5 | Frontier | Frontier | Frontier | Frontier | Frontier | Frontier | [Provider evidence](https://platform.claude.com/docs/en/models/overview) — Strong agentic coding and knowledge work. |
+| Claude Sonnet 5.5 | Balanced | Frontier | Frontier | Balanced | Balanced | Balanced | [Provider evidence](https://platform.claude.com/docs/en/models/overview) — Balanced speed and intelligence. |
+| Claude Haiku 5.5 | Economy | Balanced | Economy | Economy | Economy | Economy | [Provider evidence](https://platform.claude.com/docs/en/models/overview) — High-volume classification; short-context rate. |
+| Gemini 4 Carbon | Frontier | Frontier | Frontier | Frontier | Frontier | Frontier | [Provider evidence](https://aistudio.google.com/docs/models/gemini-4-carbon) — Advanced reasoning and coding. |
+| Gemini 4 Neon | Balanced | Frontier | Frontier | Frontier | Balanced | Frontier | [Provider evidence](https://aistudio.google.com/docs/models/gemini-4-neon) — Fast frontier-level reasoning; validate specific tasks. |
+| Gemini 3.1 Flash-Lite | Economy | Balanced | Economy | Economy | Economy | Economy | [Provider evidence](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite) — High-volume simple processing; implicit cache only. |
+| Mistral Large 4 | Balanced | Frontier | Balanced | Balanced | Balanced | Balanced | [Provider evidence](https://docs.mistral.ai/models/mistral-large-4-0) — Hybrid reasoning and multilingual tasks. |
+| Mistral Small 4 | Balanced | Balanced | Balanced | Balanced | Balanced | Economy | [Provider evidence](https://docs.mistral.ai/models/mistral-small-4-0-26-03/) — Hybrid instruct/reasoning; complex agents need evaluation. |
+| Ministral 3 3B | Economy | Economy | Economy | Economy | Economy | Economy | [Provider evidence](https://docs.mistral.ai/models/ministral-3-3b-25-12) — Compact model for tightly scoped tasks. |
+| DeepSeek V4 Pro | Balanced | Frontier | Balanced | Frontier | Balanced | Frontier | [Provider evidence](https://api-docs.deepseek.com/quick_start/pricing/) — Peak pricing; advanced thinking mode. |
+| DeepSeek Flash · thinking | Balanced | Balanced | Balanced | Balanced | Balanced | Balanced | [Provider evidence](https://api-docs.deepseek.com/guides/thinking_mode/) — Flash with reasoning enabled; include thinking tokens. |
+| DeepSeek Flash · non-thinking | Economy | Balanced | Economy | Economy | Economy | Economy | [Provider evidence](https://api-docs.deepseek.com/guides/thinking_mode/) — Same Flash model, reasoning disabled; peak rates. |
+| Muse Spark Open 816B | Balanced | Balanced | Balanced | Balanced | Balanced | Balanced | [Provider evidence](https://docs.together.ai/docs/serverless/models) — Hosted open model; validate tool reliability. |
+| Muse Glimmer 30B | Economy | Balanced | Economy | Economy | Economy | Economy | [Meta model card & benchmarks](https://dev.meta.ai/models/muse-glimmer) — Agentic and coding benchmarks are promising, but tier placement is deliberately conservative until evaluated on hosted workload. |
+| MiniMax M3.1 Flash | Economy | Balanced | Economy | Economy | Economy | Economy | [Provider evidence](https://docs.together.ai/docs/serverless/models) — Lower-cost hosted model; use for narrow, evaluated tasks. |
+
+Frontier is reserved for capabilities explicitly positioned as advanced/professional reasoning, not simply highest price. Structured outputs and high-volume positioning justify classification tiers higher than complex agent tasks for compact models. For hosted models the catalog establishes supported functionality and pricing, not a comprehensive relative quality benchmark. The initial judgments should be refined with real task evaluations. Keep-current is always an option; alternatives must meet the requested floor; routing may use a one-tier-lower candidate only for assumed easy traffic except strict frontier, which never relaxes. Split assumptions are 60% classification, 30% chat/summarization/RAG, 15% code/agentic; no measured split yet.
