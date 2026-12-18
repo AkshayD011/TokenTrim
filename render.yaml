@@ -3,7 +3,7 @@ services:
     name: tokentrim
     runtime: node
     plan: free
-    buildCommand: npm ci && npm run build
+    buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
@@ -15,14 +15,8 @@ services:
         fromDatabase:
           name: tokentrim-db
           property: connectionString
-      - key: PUBLIC_URL
-        sync: false
-      - key: OPENAI_API_KEY
-        sync: false
-      - key: RESEND_API_KEY
-        sync: false
-      - key: EMAIL_FROM
-        sync: false
+      # PUBLIC_URL defaults to the platform-provided RENDER_EXTERNAL_URL.
+      # Add OPENAI_API_KEY, RESEND_API_KEY and EMAIL_FROM privately in the service dashboard.
       - key: RATE_SALT
         generateValue: true
       - key: TRUST_PROXY
@@ -30,3 +24,4 @@ services:
 databases:
   - name: tokentrim-db
     plan: free
+    ipAllowList: []
