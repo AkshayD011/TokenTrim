@@ -1,0 +1,43 @@
+name: Live Lighthouse audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/live-lighthouse.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      SITE_URL: https://tokentrim-o6it.onrender.com
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Warm deployed service and confirm health
+        run: |
+          curl --fail --silent --show-error --retry 6 --retry-all-errors --retry-delay 10 --max-time 80 "$SITE_URL/api/health"
+      - name: Lighthouse mobile
+        run: |
+          npx --yes lighthouse@13.9.0 "$SITE_URL/" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=./lighthouse-mobile.json --quiet
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const r=JSON.parse(fs.readFileSync('lighthouse-mobile.json','utf8'));
+          if(r.runtimeError || !r.finalDisplayedUrl.startsWith(process.env.SITE_URL)) throw new Error('Audit did not reach the deployment');
+          const lines=['## Live Lighthouse (mobile)', 'URL: '+r.finalDisplayedUrl, 'Version: '+r.lighthouseVersion, 'UTC: '+r.fetchTime];
+          for(const [id,c] of Object.entries(r.categories)){
+            if(typeof c.score!=='number') throw new Error('Missing score: '+id);
+            lines.push(id+': '+Math.round(c.score*100)+'/100');
+          }
+          console.log(lines.join('\n'));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n')+'\n');
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-lighthouse-mobile
+          path: lighthouse-mobile.json
+          if-no-files-found: warn
