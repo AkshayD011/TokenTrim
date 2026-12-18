@@ -12,7 +12,7 @@ Local demonstration (synthetic workload, not customer data):
 - [Public share-card preview](screenshots/04-share-preview.png)
 - [Mobile report](screenshots/05-mobile-report.png)
 
-**Live deployed URL:** TODO — set after deployment.  
+**Live deployed URL:** [https://tokentrim-o6it.onrender.com](https://tokentrim-o6it.onrender.com) · [Health check](https://tokentrim-o6it.onrender.com/api/health)  
 **Local demo video:** [local-walkthrough.mp4](demo/local-walkthrough.mp4) (silent local walkthrough, AI fallback shown).
 **Public demo video (local walkthrough):** [Download MP4 from GitHub](https://github.com/AkshayD011/TokenTrim/blob/main/demo/local-walkthrough.mp4). A live deployment demo is still to be recorded.  
 **GitHub repository:** [AkshayD011/TokenTrim](https://github.com/AkshayD011/TokenTrim).
@@ -53,7 +53,7 @@ npm start
 2. In Render, create a Blueprint from the repository using render.yaml. The Blueprint provisions the web service and Postgres; review current hosting quotas, database expiry/retention and costs before accepting.
 3. Render supplies the public URL automatically. In the web service's Environment settings, add OPENAI_API_KEY, RESEND_API_KEY and EMAIL_FROM when available. Configure the dedicated API key and Resend sender/key using secret variables. Set provider-level spend limits where available and keep the key dedicated to this app. Never paste credentials into the browser frontend or repo.
 4. Redeploy and open /api/health. Generate a real report, open its public URL in a signed-out session, verify OG preview, email your own address, verify the mail arrived, and run Lighthouse mobile against the live URL.
-5. Replace TODO markers above with the actual live URL and demo link. Confirm GitHub Actions shows green checks. Share the repo and live URL via the assignment's Google Form yourself.
+5. Update the live URL and demo link if hosting changes. Confirm GitHub Actions shows green checks. Share the repo and live URL via the assignment's Google Form yourself.
 
 ## Decisions
 
@@ -65,4 +65,4 @@ npm start
 
 ## What's still needed before submission
 
-The code is an AI-assisted starting implementation. GitHub CI passed for the initial implementation. Live API calls, production PostgreSQL/Resend, hosting and live Lighthouse thresholds need verification in your accounts. Complete three genuine customer conversations, six honest daily logs, and five separate calendar days of meaningful commits. Do not invent dates, interviews, or a video URL. See the remaining root documents for research, limitations, and the launch plan.
+The code is an AI-assisted starting implementation. GitHub CI, Render deployment, production PostgreSQL report persistence, public report metadata and PNG generation have been verified on 2026-12-18. OpenAI intake and Resend delivery are not configured; live Lighthouse results are tracked in TESTS.md. The free database is scheduled to expire January 17, 2027; this is a demonstration deployment, not long-term hosting. Complete three genuine customer conversations, six honest daily logs, and five separate calendar days of meaningful commits. Do not invent dates, interviews, or a video URL. See the remaining root documents for research, limitations, and the launch plan.
