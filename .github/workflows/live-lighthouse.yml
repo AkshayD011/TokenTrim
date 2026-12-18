@@ -32,6 +32,11 @@ jobs:
             if(typeof c.score!=='number') throw new Error('Missing score: '+id);
             lines.push(id+': '+Math.round(c.score*100)+'/100');
           }
+          lines.push('Total blocking time: '+r.audits['total-blocking-time'].displayValue);
+          const targets={performance:85,accessibility:90,'best-practices':90};
+          for(const [id,target] of Object.entries(targets)){
+            lines.push(id+' target '+target+': '+(Math.round(r.categories[id].score*100)>=target?'PASS':'BELOW TARGET'));
+          }
           console.log(lines.join('\n'));
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n')+'\n');
           JS
