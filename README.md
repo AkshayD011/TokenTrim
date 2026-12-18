@@ -33,7 +33,7 @@ For real integrations, copy `.env.example` to `.env`, then configure:
 | Variable | Purpose |
 |---|---|
 | DATABASE_URL | PostgreSQL connection string; required in production. Local development defaults to SQLite. |
-| PUBLIC_URL | Actual HTTPS root URL, without a trailing slash; required in production. |
+| PUBLIC_URL | Actual HTTPS root URL, without a trailing slash; Render supplies RENDER_EXTERNAL_URL automatically unless overridden. Required in production outside Render. |
 | OPENAI_API_KEY | Dedicated key for the fixed intake model; server only. |
 | RESEND_API_KEY | Transactional email API key; server only. |
 | EMAIL_FROM | Verified Resend sending address. |
@@ -51,7 +51,7 @@ npm start
 
 1. Create a public GitHub repository, copy the source into it, and commit/push your work to main. Do not commit .env, node_modules, or data.
 2. In Render, create a Blueprint from the repository using render.yaml. The Blueprint provisions the web service and Postgres; review current hosting quotas, database expiry/retention and costs before accepting.
-3. Set PUBLIC_URL to the actual service HTTPS URL. Configure the dedicated API key and Resend sender/key using secret variables. Set provider-level spend limits where available and keep the key dedicated to this app. Never paste credentials into the browser frontend or repo.
+3. Render supplies the public URL automatically. In the web service's Environment settings, add OPENAI_API_KEY, RESEND_API_KEY and EMAIL_FROM when available. Configure the dedicated API key and Resend sender/key using secret variables. Set provider-level spend limits where available and keep the key dedicated to this app. Never paste credentials into the browser frontend or repo.
 4. Redeploy and open /api/health. Generate a real report, open its public URL in a signed-out session, verify OG preview, email your own address, verify the mail arrived, and run Lighthouse mobile against the live URL.
 5. Replace TODO markers above with the actual live URL and demo link. Confirm GitHub Actions shows green checks. Share the repo and live URL via the assignment's Google Form yourself.
 
@@ -65,4 +65,4 @@ npm start
 
 ## What's still needed before submission
 
-The code is an AI-assisted starting implementation. Live API calls, production PostgreSQL/Resend, actual hosting, Lighthouse thresholds and GitHub Actions remotely need verification in your accounts. Complete three genuine customer conversations, six honest daily logs, and five separate calendar days of meaningful commits. Do not invent dates, interviews, or a video URL. See the remaining root documents for research, limitations, and the launch plan.
+The code is an AI-assisted starting implementation. GitHub CI passed for the initial implementation. Live API calls, production PostgreSQL/Resend, hosting and live Lighthouse thresholds need verification in your accounts. Complete three genuine customer conversations, six honest daily logs, and five separate calendar days of meaningful commits. Do not invent dates, interviews, or a video URL. See the remaining root documents for research, limitations, and the launch plan.
